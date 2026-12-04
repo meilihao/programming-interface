@@ -869,6 +869,7 @@ Linux主要的四个段, 它们的段描述符表示的基准地址全部为0,�
 ref:
 - [由于与IO地址空间相关的一些限制和不良影响, IO地址空间很快就失去了软件和硬件供应商的青睐](https://blog.csdn.net/u013253075/article/details/119491100)
 - [x86 I/O端口分配表](https://bochs.sourceforge.io/techspec/PORTS.LST)
+- [内存管理五大技术：MMU、IOMMU、MMIO、mmap、ioremap](https://mp.weixin.qq.com/s/NcvAs83FXADdnXr8Rj8HsA)
 
 CPU通常以读写设备寄存器的方式与设备进行通信. 一个设备通常有多个寄存器, 可以在内存地址空间或I/O地址空间中被访问. 设备寄存器可以分为如下几种类型:
 1. 控制寄存器:用于接收来自驱动程序的命令
@@ -881,7 +882,7 @@ CPU通常以读写设备寄存器的方式与设备进行通信. 一个设备通
 
 	> 外设的MMIO地址经过页表后x86还是会翻译成I/O地址, 最后由(集成的)北桥完成转发; 其他平台的处理方式未知.
 
-	RISC指令系统的CPU（如ARM、PowerPC等）通常支持内存映射模式.
+	RISC指令系统的CPU（如ARM、PowerPC等）通常支持内存映射模式. ARM、RISC-V、很多 SoC 都主要使用 MMIO。PCIe 设备的 BAR（Base Address Register）也会把寄存器窗口呈现成一段 MMIO 资源.
 
 	优点: 访问速度较快, 编程比较简单
 	缺点: 需要占用CPU的内存地址空间

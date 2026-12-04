@@ -778,3 +778,20 @@ c代码:
 ```
 
 根据作用范围放入`.dsc`(平台级, 全局有效)或`.inf`(模块级, 局部有效)
+
+### 执行build报`Command 'build' not found, did you mean`
+```bash
+$ source edksetup.sh
+Loading previous configuration from /home/chen/git/edk2/Conf/BuildEnv.sh
+WORKSPACE: /home/chen/git/edk2
+EDK_TOOLS_PATH: /data/tmpfs/edk2/BaseTools # 这里错误了
+CONF_PATH: /home/chen/git/edk2/Conf
+```
+
+修复:
+```bash
+$ cd <绝对edk2, 不要通过软链接cd>
+$ rm Conf/BuildEnv.sh
+$ make -C BaseTools
+$ source edksetup.sh
+```

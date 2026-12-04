@@ -46,10 +46,17 @@ popq	%rbp  // = `movq (%rsp), %rbp`(读数据)+`addq $8, %rsp`
 sal和shl是一样的，因为左移不会涉及符号位
 计算时会设置eflags.
 
+jne 与 jnz（Jump if Not Zero，不为零则跳转）在机器码和执行逻辑上完全相同
+触发条件：读取 FLAGS 寄存器中的 ZF（Zero Flag）:
+1. ZF = 0：上一步运算结果不为 0（或 cmp 比较的两个操作数不相等），发生跳转
+1. ZF = 1：上一步运算结果为 0（或 cmp 比较的两个操作数相等），不跳转
+
 ### 加载有效地址
 leaq指令 ： leaq Src, Dst : 直接将有效地址（即：把括号内的值，不读入对应内存的数据）写入到目的
 
     leaq 7(%rdi, %rsi, 4), %rax // offset(base, index, width) = %rsi * 4 + %rdi + 7
+
+> movq 会真正读取该内存地址里存储的数据
 
 ### 特殊算术操作
 ![特殊算术操作](/misc/img/register_special_value.png)

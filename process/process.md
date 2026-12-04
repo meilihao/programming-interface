@@ -1,4 +1,9 @@
 # process
+ref:
+- [内核根本不认识"线程" ——一条主线，讲透 Linux 进程与线程](https://mp.weixin.qq.com/s/LpewfNCiixfa2SY7dQJWIA)
+
+	进程负责隔离，线程负责共享
+
 > windows进程没有层次概念.
 
 ## 程序和进程

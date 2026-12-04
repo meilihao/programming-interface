@@ -1,4 +1,42 @@
+# pci
+读取 PCI 配置空间的方式:
+1. x64 架构完全支持通过 MMIO（内存映射 I/O）读取 PCI 配置空间，而且这实际上是 PCI Express 引入的标准且**推荐**的方式
+
+	将一段物理内存区域（通常通过 ACPI 的 MCFG 表指定）映射为 PCI 配置空间。CPU 像读写普通内存一样访问这段区域，就能读写 PCI 配置寄存器。这是 PCIe 的标准做法，能完整访问 4KB（甚至更大）的扩展配置空间，现代操作系统（如 Linux、Windows）主要使用这种方式
+
+1. 0xCF8/0xCFC I/O 端口方式，主要是为了向后兼容而保留的
+
+	这种方式历史悠久，兼容性极好，但只能访问前 256 字节的 PCI 配置空间, 它技术上在 PCI Express 时代已经被废弃了
+
+## 配置空间
+ref:
+- [PCI配置空间简介](https://developer.aliyun.com/article/607290)
+
+每个符合PCI标准的设备都有一个256字节的PCI配置空间, 其中前0x40字节为所有PCI设备所共有。该空间包含PCI设备的基本信息，如设备的供应商ID（分配给每个制造公司的ID）和类别代码（表示PCI设备类型的数字）.
+
+字段说明:
+- Header Type
+
+	- 最低 7 位（Bit 0 - 6）：定义了配置空间的布局类型：
+
+		- 0x00：标准 PCI 设备（Header Type 0）
+		- 0x01：PCI-to-PCI 桥设备（Header Type 1），需要向下递归扫描子总线
+		- 0x02：CardBus 桥设备（Header Type 2）
+
+	- 最高位（Bit 7）：多功能设备标志位（Multi-function Bit）：
+
+		- 如果该位为 1，说明这个设备包含多个 Function（例如同时集成显卡和声卡），内核在扫描时必须检查函数号 0 到 7
+		- 如果该位为 0，通常说明这是一个单功能设备，扫描完 Function 0 就可以跳过了
+
+PCI配置空间中有6个BAR，即BAR0～BAR5.
+
+xHCI使用PCI标准定义的MSI来产生中断. MSI（以及扩展标准的MSI-X）是PCI标准中定义的一种相对较新的中断方式. MSI和MSI-X通过向特定的内存地址（Message Address，消息地址）写入32位值
+（Message Data，消息数据）来产生中断。内存地址和值的格式是在PCI标准之外定义的，即在CPU端的规范中
+
 # pcie
+ref:
+- [从零开始学习PCIe软件开发（三）理解PCIe配置空间](https://mp.weixin.qq.com/s/Sguwp5uFcRpKXqerAJQ6AQ)
+
 PCI Express，是计算机总线PCI的一种，它沿用现有的PCI编程概念及通信标准，但建基于更快的串行通信系统. 最新版本是6.0, 但7.0已在制定中.
 
 任何厂商生产的设备只要符合PCIE规范, 都能通过PCI插槽和CPU进行通信. 每个PCI设备都有唯一的识别编号, 其内容包括:总线号（bus number）、设备号

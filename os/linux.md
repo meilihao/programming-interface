@@ -4,6 +4,7 @@
 - [Linux and glibc API changes](https://man7.org/tlpi/api_changes/index.html)
 - [Linux Performance tools map](http://www.brendangregg.com/linuxperf.html)
 - [linux kernel map](https://makelinux.github.io/kernel/map/)
+- [**Linux Kernel Internals**](https://kernel-internals.org/)
 
 kernel层次:
 - 基础层
